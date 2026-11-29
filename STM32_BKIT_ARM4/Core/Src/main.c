@@ -26,7 +26,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "software_timer.h"
+#include "button.h"
+#include "uart_comm.h"
+#include "hmi.h"
+#include "fsm_smart_home.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -96,13 +100,28 @@ int main(void)
   MX_USART2_UART_Init();
   MX_USART6_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  timer2_init();
+  timer2_set(50);	/* 50ms main scheduler tick */
+  hmi_init();
+  uart_comm_init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  /* Always parse incoming UART frames from Yolo:Bit and ESP8266 first */
+	  uart_comm_process();
+
+	  /* Execute periodic tasks and FSMs every 50ms */
+	  if (timer2_flag == 1) {
+	      timer2_flag = 0;
+
+	      button_scan();          /* 1. Scan 4x4 keypad matrix */
+	      fsm_system_run();       /* 2. Run main system & security FSM */
+	      fsm_door_run();         /* 3. Run PIN door access FSM */
+	      fsm_comm_display_run(); /* 4. Sync LCD and Core IoT telemetry */
+	  }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
