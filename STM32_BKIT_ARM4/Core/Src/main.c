@@ -100,6 +100,7 @@ int main(void)
   MX_USART2_UART_Init();
   MX_USART6_UART_Init();
   /* USER CODE BEGIN 2 */
+  HAL_GPIO_WritePin(ESP12_PWR_GPIO_Port, ESP12_PWR_Pin, GPIO_PIN_SET);
   timer2_init();
   timer2_set(50);	/* 50ms main scheduler tick */
   hmi_init();
