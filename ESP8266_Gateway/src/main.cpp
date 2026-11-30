@@ -4,8 +4,8 @@
 #include <ArduinoJson.h>
 
 /* ================= CONFIGURATION ================= */
-const char* WIFI_SSID     = "703H2";
-const char* WIFI_PASS     = "12345678";
+const char* WIFI_SSID     = "YOUR_WIFI_SSID";
+const char* WIFI_PASS     = "YOUR_WIFI_PASS";
 
 const char* MQTT_SERVER   = "app.coreiot.io";
 const int   MQTT_PORT     = 1883;
