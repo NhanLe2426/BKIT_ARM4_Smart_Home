@@ -86,7 +86,7 @@ void esp8266_send_telemetry(void) {
     int len = snprintf(json, sizeof(json),
         "{\"temp\":%.1f,\"hum\":%.1f,\"light\":%d,\"pir\":%d,\"fan\":%d,\"led\":%d,\"door\":%d,\"alarm\":%d}\n",
         g_home.temp, g_home.hum, g_home.light, g_home.pir,
-        g_home.fan_on, g_home.led_on, g_home.door_open, g_home.alarm_triggered);
+        g_home.fan_on, g_home.led_on, g_home.door_open, g_home.alarm_mode);
     HAL_UART_Transmit(&huart2, (uint8_t*)json, len, 200);
 }
 
